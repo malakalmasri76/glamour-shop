@@ -41,12 +41,12 @@ model Product {
   slug        String      @unique
   name        String
   description String
-  price       Int         // بالسنت: 3400 = $34.00
+  price       Int         // in cents: 3400 = $34.00
   images      String[]
   category    Category
   type        String      // Serum, Cleanser, Lipstick...
   skinTypes   String[]    // oily, dry, combination, sensitive
-  shades      Json?       // [{ name, hex }] لمنتجات الميكب
+  shades      Json?       // [{ name, hex }] for makeup products
   stock       Int         @default(50)
   featured    Boolean     @default(false)
   createdAt   DateTime    @default(now())
@@ -66,6 +66,8 @@ model Order {
   address   String
   items     OrderItem[]
   createdAt DateTime    @default(now())
+
+  @@index([userId])
 }
 
 model OrderItem {
@@ -75,9 +77,13 @@ model OrderItem {
   product   Product @relation(fields: [productId], references: [id])
   productId String
   quantity  Int
-  price     Int     // سعر المنتج وقت الشراء
+  price     Int     // product price at purchase time
   shade     String?
+
+  @@index([orderId])
+  @@index([productId])
 }
+
 model WishlistItem {
   id        String   @id @default(cuid())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)

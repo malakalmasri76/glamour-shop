@@ -20,7 +20,7 @@ async function OrderContent({ params }: { params: Params }) {
     include: { items: { include: { product: true } } },
   });
 
-  // الطلب لازم يكون لصاحبه (أو للأدمن)
+  // the order must belong to its owner (or an admin)
   if (!order || (order.userId !== session.user.id && session.user.role !== "ADMIN")) notFound();
 
   const subtotal = order.items.reduce((n, i) => n + i.price * i.quantity, 0);

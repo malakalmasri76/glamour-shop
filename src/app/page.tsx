@@ -15,7 +15,7 @@ const categories = [
 
 const skinTypes = ["oily", "dry", "combination", "sensitive"];
 
-// طبقة ألوان خفيفة بتوحّد درجات الصور مع هوية البراند
+// light colour layer that unifies the photos with the brand palette
 const grade = "pointer-events-none absolute inset-0 bg-blush/25 mix-blend-multiply";
 
 function Marquee() {

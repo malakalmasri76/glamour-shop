@@ -37,7 +37,7 @@ export default function AuthForm({ mode, next }: { mode: "login" | "register"; n
         {!isLogin && <p className="mt-1 text-xs">At least 8 characters</p>}
       </div>
 
-      {isLogin && next && <input type="hidden" name="next" value={next} />}
+      {next && <input type="hidden" name="next" value={next} />}
 
       {state?.error && (
         <p role="alert" className="text-sm font-semibold text-red-800">
@@ -54,9 +54,9 @@ export default function AuthForm({ mode, next }: { mode: "login" | "register"; n
 
       <p className="text-center text-sm">
         {isLogin ? (
-          <>New here? <Link href="/register" className="underline">Create an account</Link></>
+          <>New here? <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="underline">Create an account</Link></>
         ) : (
-          <>Already have an account? <Link href="/login" className="underline">Log in</Link></>
+          <>Already have an account? <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="underline">Log in</Link></>
         )}
       </p>
     </form>

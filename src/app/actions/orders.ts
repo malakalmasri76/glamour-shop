@@ -4,6 +4,7 @@ import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { shippingFor } from "@/lib/pricing";
+import { rateLimit } from "@/lib/rate-limit";
 
 type Shade = { name: string; hex: string };
 export type PlaceOrderResult = { error: string } | { orderId: string };
@@ -31,12 +32,15 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return { error: "Please log in to place an order" };
+  if (!rateLimit(`order:${userId}`, 10, 10 * 60 * 1000)) {
+    return { error: "Too many orders in a short time, please try again later" };
+  }
 
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const { name, phone, city, address, items } = parsed.data;
 
-  // الأسعار والمخزون من الـ DB، مش من المتصفح
+  // prices and stock come from the DB, not from the browser
   const products = await prisma.product.findMany({
     where: { id: { in: [...new Set(items.map((i) => i.productId))] } },
   });
@@ -61,7 +65,7 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   try {
     const order = await prisma.$transaction(async (tx) => {
       for (const l of lines) {
-        // خصم المخزون بشكل atomic: ما بينفذ إذا المخزون مش كافي
+        // atomic stock decrement: it doesn't apply if there isn't enough stock
         const res = await tx.product.updateMany({
           where: { id: l.product.id, stock: { gte: l.quantity } },
           data: { stock: { decrement: l.quantity } },

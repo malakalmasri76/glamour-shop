@@ -27,7 +27,7 @@ export default function MobileMenu({ links, children }: { links: NavLink[]; chil
         aria-label="Menu"
         onClick={(e) => {
           const t = e.target as HTMLElement;
-          // الضغط على الخلفية أو على أي رابط بيسكّر القائمة
+          // clicking the backdrop or any link closes the menu
           if (t === e.currentTarget || t.closest("a")) close();
         }}
         onSubmit={close}

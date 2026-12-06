@@ -57,7 +57,7 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
   const min = toCents(first(sp.min));
   const max = toCents(first(sp.max));
 
-  // الأنواع الموجودة بالقسم المختار (للفلترة المخصصة)
+  // types that exist in the selected category (for the custom filters)
   const typeRows = category
     ? await prisma.product.groupBy({
         by: ["type"],
@@ -73,7 +73,7 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
         typeRows.map((r) => r.type),
       )
     : [];
-  // نتجاهل أنواع من قسم ثاني لو ضلت بالرابط
+  // ignore types from another category if they linger in the URL
   const types = list(sp.type).filter((t) => counts.has(t));
 
   const where = {
@@ -102,7 +102,7 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
     take: PAGE_SIZE,
   });
 
-  // رابط صفحة معينة مع الحفاظ على كل الفلاتر
+  // link to a given page, keeping all filters
   const href = (p: number) => {
     const params = new URLSearchParams();
     for (const [k, v] of Object.entries(sp)) {

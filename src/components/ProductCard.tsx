@@ -26,7 +26,7 @@ export default function ProductCard({
   const soldOut = stock <= 0;
 
   function openModal(e: React.MouseEvent<HTMLAnchorElement>) {
-    // Ctrl/Cmd/Shift + كليك بيفتح الصفحة الكاملة عادي
+    // Ctrl/Cmd/Shift + click opens the full page as usual
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     setOpen(true);
@@ -34,7 +34,7 @@ export default function ProductCard({
 
   function handleAdd() {
     if (hasShades) {
-      setOpen(true); // لازم يختار اللون أول
+      setOpen(true); // the shade must be chosen first
       return;
     }
     add({ productId: id, slug, name, price, image: images[0] });

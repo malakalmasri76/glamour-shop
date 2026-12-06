@@ -43,14 +43,15 @@ export default async function MobileAccount() {
           <div className="truncate font-semibold">{name}</div>
           <div className="truncate text-sm">{session.user.email}</div>
         </div>
-        <Link
-          href="/wishlist"
-          className={`${row} border border-cocoa/30 hover:bg-sand`}
-        >
-          <Heart size={18} aria-hidden="true" />
-          Wishlist
-        </Link>
       </div>
+
+      <Link
+        href="/wishlist"
+        className={`${row} border border-cocoa/30 hover:bg-sand`}
+      >
+        <Heart size={18} aria-hidden="true" />
+        Wishlist
+      </Link>
 
       {session.user.role === "ADMIN" && (
         <Link

@@ -8,7 +8,7 @@ async function isAdmin(userId: string) {
   return user?.role === "ADMIN";
 }
 
-// للصفحات: لازم تنستدعى جوّا <Suspense>
+// for pages: must be called inside <Suspense>
 export async function requireAdmin() {
   await connection();
   const session = await auth();
@@ -17,7 +17,7 @@ export async function requireAdmin() {
   return session.user;
 }
 
-// للـ Server Actions
+// for Server Actions
 export async function assertAdmin() {
   const session = await auth();
   if (!session?.user || !(await isAdmin(session.user.id))) throw new Error("Forbidden");

@@ -8,7 +8,7 @@ const prisma = new PrismaClient({
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-// [الاسم, النوع, السعر بالسنت, الوصف]
+// [name, type, price in cents, description]
 const items: [string, string, number, string][] = [
   ["Repair Shampoo", "Shampoo", 1600, "A gentle daily shampoo that cleanses without weighing hair down."],
   ["Hydrating Conditioner", "Conditioner", 1700, "A creamy conditioner for soft, smooth, easy-to-comb hair."],

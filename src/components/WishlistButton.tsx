@@ -20,7 +20,7 @@ export default function WishlistButton({ productId, initialSaved, variant = "ico
 
   function toggle() {
     const next = !saved;
-    setSaved(next); // تحديث فوري، وبنرجّعه لو فشل
+    setSaved(next); // optimistic update, rolled back on failure
     start(async () => {
       const res = await toggleWishlist(productId);
       if ("error" in res) {

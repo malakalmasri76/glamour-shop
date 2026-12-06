@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { signIn, signOut } from "@/auth";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export type FormState = { error?: string; name?: string; email?: string } | undefined;
 
@@ -14,7 +15,7 @@ const registerSchema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters"),
 });
 
-// يمنع التحويل لروابط خارجية
+// prevents redirects to external URLs
 const safePath = (v: FormDataEntryValue | null) => {
   const s = String(v ?? "");
   return s.startsWith("/") && !s.startsWith("//") ? s : "/shop";
@@ -23,6 +24,10 @@ const safePath = (v: FormDataEntryValue | null) => {
 export async function register(_prev: FormState, formData: FormData): Promise<FormState> {
   const name = String(formData.get("name") ?? "");
   const email = String(formData.get("email") ?? "");
+
+  if (!rateLimit(`register:${await clientIp()}`, 5, 60 * 60 * 1000)) {
+    return { error: "Too many attempts, please try again later", name, email };
+  }
 
   const parsed = registerSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message, name, email };
@@ -36,15 +41,19 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
   });
 
   try {
-    await signIn("credentials", { email: data.email, password: data.password, redirectTo: "/shop" });
+    await signIn("credentials", { email: data.email, password: data.password, redirectTo: safePath(formData.get("next")) });
   } catch (e) {
     if (e instanceof AuthError) return { error: "Account created, please log in", name, email };
-    throw e; // مهم: التحويل (redirect) بيشتغل عن طريق throw
+    throw e; // important: redirect() works by throwing
   }
 }
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
   const email = String(formData.get("email") ?? "");
+
+  if (!rateLimit(`login:${await clientIp()}:${email.trim().toLowerCase()}`, 8, 15 * 60 * 1000)) {
+    return { error: "Too many attempts, please try again in a few minutes", email };
+  }
 
   try {
     await signIn("credentials", {

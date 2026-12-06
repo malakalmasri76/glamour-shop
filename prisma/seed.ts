@@ -81,7 +81,7 @@ const products = [
 async function main() {
   const result = await prisma.product.createMany({
     data: products,
-    skipDuplicates: true, // بيتجاهل المنتجات الموجودة (حسب الـ slug)
+    skipDuplicates: true, // skips products that already exist (matched by slug)
   });
   console.log(`Restored ${result.count} of ${products.length} seed products`);
 }

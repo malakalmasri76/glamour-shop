@@ -51,7 +51,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<SP> }) 
     take: PAGE_SIZE,
   });
 
-  // رابط صفحة معينة مع الحفاظ على البحث والفلتر
+  // link to a given page, keeping the search and filter
   const href = (p: number) => {
     const params = new URLSearchParams();
     if (q) params.set("q", q);

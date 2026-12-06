@@ -34,7 +34,7 @@ export default function FilterSheet({ search, activeCount, children }: Props) {
         </button>
       </div>
 
-      {/* موبايل: ورقة من تحت. كمبيوتر: عمود جانبي عادي */}
+      {/* Mobile: bottom sheet. Desktop: regular sidebar */}
       <dialog
         ref={ref}
         aria-label="Filters"

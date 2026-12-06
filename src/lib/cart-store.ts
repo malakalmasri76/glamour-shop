@@ -18,6 +18,7 @@ type CartState = {
   remove: (productId: string, shade?: string) => void;
   setQuantity: (productId: string, shade: string | undefined, quantity: number) => void;
   clear: () => void;
+  updatePrices: (prices: Record<string, number>) => void;
   syncOwner: (userId: string | null) => void;
 };
 
@@ -48,11 +49,15 @@ export const useCart = create<CartState>()(
           ),
         })),
       clear: () => set({ items: [] }),
+      updatePrices: (prices) =>
+        set((s) => ({
+          items: s.items.map((i) => (prices[i.productId] !== undefined ? { ...i, price: prices[i.productId] } : i)),
+        })),
       syncOwner: (userId) =>
         set((s) => {
           if (s.ownerId === userId) return s;
-          if (s.ownerId === null) return { ownerId: userId }; // زائر صار مستخدم: نحتفظ بالسلة
-          return { ownerId: userId, items: [] }; // خروج أو حساب ثاني: نفرّغ السلة
+          if (s.ownerId === null) return { ownerId: userId }; // guest became a user: keep the cart
+          return { ownerId: userId, items: [] }; // logout or a different account: empty the cart
         }),
     }),
     { name: "glamour-cart" }

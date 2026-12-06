@@ -6,7 +6,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
-// أضف تصنيفات ثانية هون لو بدك
+// add more categories here if needed
 const SOURCES = [{ apiCategory: "skin-care", category: "SKINCARE" as const }];
 
 type ApiProduct = {
@@ -29,7 +29,7 @@ function inferType(title: string, tags: string[] = []) {
   return TYPES.find((t) => text.includes(t.toLowerCase())) ?? "Skincare";
 }
 
-// قيم افتراضية لأغراض الـ demo (الـ API ما فيه أنواع بشرة)
+// demo defaults (the API has no skin types)
 function demoSkinTypes(type: string): string[] {
   switch (type) {
     case "Cleanser":

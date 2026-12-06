@@ -8,11 +8,11 @@ A skincare and makeup online store, built as a full-stack portfolio project with
 
 ## Screenshots
 
-[Home](docs/home.png)
-[Shop with filters](docs/shop.png)
-[wishlist page](docs/wishlist.png)
-[Admin dashboard](docs/admin.png)
-[Mobile](docs/mobile.png)
+![Home](docs/home.png)
+![Shop with filters](docs/shop.png)
+![Wishlist page](docs/wishlist.png)
+![Admin dashboard](docs/admin.png)
+![Mobile](docs/mobile.png)
 
 
 ## What it does
@@ -103,8 +103,6 @@ In the `User` table change your user's `role` to `ADMIN`, then log out and log b
 | `npm run import:makeup` | Imports makeup products (with shades) from the public Makeup API. Broken image links are skipped. |
 | `npm run import:skincare` | Imports skincare products from DummyJSON. |
 | `npx tsx prisma/add-hair-body.ts` | Adds sample hair care and body care products. |
-| `npm run images:todo` | Lists products without images, with search links and the file name to use. |
-| `npm run images:local` | Links images from `public/products/<slug>.jpg` to the matching products. |
 
 The seed and import scripts only add products that don't exist yet, so they are safe to run again.
 
@@ -143,8 +141,9 @@ src/
 
 - No online payments, only cash on delivery.
 - No password reset or email verification.
+- Rate limiting is in-memory and per server instance, so it is best-effort (use a shared store such as Redis for real protection).
 - No "my orders" list page yet (an order can be opened from its confirmation page).
-- Product images are added as URLs or local files, there is no upload.
+- Product images are added as URLs or as files in `public/products/`, there is no upload.
 - The product catalog comes from sample data and public demo APIs, so descriptions and prices are not real.
 
 ## Credits
@@ -158,4 +157,4 @@ src/
 
 Built by **Malak Almasri**, front-end developer.
 
-- GitHub: [@USERNAME](https://github.com/malakalmasri76)
+- GitHub: [@malakalmasri76](https://github.com/malakalmasri76)

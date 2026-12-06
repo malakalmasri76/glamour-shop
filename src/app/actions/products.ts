@@ -66,18 +66,18 @@ export async function saveProduct(id: string | null, formData: FormData): Promis
     type: d.type,
     description: d.description,
     category: d.category,
-    price: Math.round(d.price * 100), // بالسنت
+    price: Math.round(d.price * 100), // in cents
     stock: d.stock,
     featured: d.featured,
     skinTypes: d.skinTypes,
     images: d.images,
-    shades, // مصفوفة فاضية = بدون shades
+    shades, // empty array = no shades
   };
 
   if (id) {
     const exists = await prisma.product.findUnique({ where: { id }, select: { id: true } });
     if (!exists) return { error: "Product not found" };
-    await prisma.product.update({ where: { id }, data }); // الـ slug ما بتتغير عشان الروابط تضل ثابتة
+    await prisma.product.update({ where: { id }, data }); // the slug never changes so links stay stable
   } else {
     const base = slugify(d.name);
     if (!base) return { error: "Name must contain letters or numbers" };
@@ -96,6 +96,9 @@ export async function saveProduct(id: string | null, formData: FormData): Promis
 
 export async function deleteProduct(id: string): Promise<Result> {
   await assertAdmin();
+
+  const exists = await prisma.product.findUnique({ where: { id }, select: { id: true } });
+  if (!exists) return { error: "Product not found" };
 
   const used = await prisma.orderItem.count({ where: { productId: id } });
   if (used > 0) return { error: "This product has orders. Set its stock to 0 instead." };

@@ -22,7 +22,7 @@ async function OrdersContent({ searchParams }: { searchParams: Promise<SP> }) {
   const status = STATUSES.find((s) => s.toLowerCase() === first(sp.status));
   const term = q?.replace(/^#/, "");
 
-  // البحث: رقم الطلب (آخر 8 خانات)، اسم الزبون، إيميله، هاتفه أو العنوان
+  // Search: order number (last 8 characters), customer name, email, phone or address
   const search =
     q && term
       ? {

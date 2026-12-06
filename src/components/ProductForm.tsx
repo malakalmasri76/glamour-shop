@@ -16,7 +16,7 @@ export type ProductInitial = {
   type: string;
   description: string;
   category: "SKINCARE" | "MAKEUP" | "TOOLS";
-  price: number; // بالسنت
+  price: number; // in cents
   stock: number;
   featured: boolean;
   skinTypes: string[];

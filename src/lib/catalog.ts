@@ -25,7 +25,7 @@ export const CATALOG: Record<CategoryKey, { label: string; groups: Group[] }> = 
   },
 };
 
-// يرتب الأنواع الموجودة فعلاً بالـ DB ضمن مجموعاتها، واللي مش معروف بيروح لـ "Other"
+// Groups the types that actually exist in the DB; unknown ones go to "Other"
 export function groupTypes(category: CategoryKey, present: string[]) {
   const set = new Set(present);
   const used = new Set<string>();
