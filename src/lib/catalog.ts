@@ -14,8 +14,8 @@ export const CATALOG: Record<CategoryKey, { label: string; groups: Group[] }> = 
   MAKEUP: {
     label: "Makeup",
     groups: [
-      { label: "Face", types: ["Foundation", "Concealer", "Blush"] },
-      { label: "Lips", types: ["Lipstick"] },
+      { label: "Face", types: ["Foundation", "Concealer", "Blush", "Powder"] },
+      { label: "Lips", types: ["Lipstick", "Lip gloss"] },
       { label: "Eyes", types: ["Mascara", "Eyeliner", "Eyeshadow", "Brow"] },
     ],
   },
