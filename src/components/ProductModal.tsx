@@ -38,7 +38,7 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
           <X size={18} aria-hidden="true" />
         </button>
 
-        <div className="relative aspect-[4/3] bg-blush/40 md:aspect-auto md:min-h-[34rem]">
+        <div className="relative aspect-4/3 bg-blush/40 md:aspect-auto md:min-h-136">
           {product.images[active] ? (
             <img
               src={product.images[active]}
@@ -110,7 +110,7 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
 
           <Link
             href={`/shop/${product.slug}`}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cocoa transition hover:text-cocoa/70"
           >
             View full details <span aria-hidden="true">→</span>
           </Link>
