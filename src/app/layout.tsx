@@ -17,25 +17,27 @@ export const metadata: Metadata = {
   description:
     "Gentle skincare and easy-wear makeup, chosen for real routines.",
 
-  icons: {
+     icons: {
     icon: "/icon.svg",
   },
 
-  openGraph: {
-    title: "Glamour | Makeup & Skincare",
-    description:
-      "Discover makeup, skincare products, and beauty essentials at Glamour.",
-    url: "https://glamour-shop-ten.vercel.app",
-    siteName: "Glamour",
-    locale: "en_US",
-    type: "website",
-  },
+  
+openGraph: {
+  title: "Glamour | Makeup & Skincare",
+  description:
+    "Discover makeup, skincare products, and beauty essentials at Glamour.",
+  url: "https://glamour-shop-ten.vercel.app",
+  siteName: "Glamour",
+  locale: "en_US",
+  type: "website",
+},
 
-  twitter: {
-    card: "summary_large_image",
-    title: "Glamour | Makeup & Skincare",
-    description: "Your beauty and skincare destination.",
-  },
+twitter: {
+  card: "summary_large_image",
+  title: "Glamour | Makeup & Skincare",
+  description: "Your beauty and skincare destination.",
+},
+
 };
 
 export default function RootLayout({
