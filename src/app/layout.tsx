@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "Glamour",
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Glamour - Makeup and Skincare Store",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Glamour | Makeup & Skincare",
     description: "Your beauty and skincare destination.",
-    images: ["/opengraph-image.png"],
+    images: ["opengraph-image.png"],
   },
 };
 
