@@ -4,13 +4,16 @@ import CartLink from "@/components/CartLink";
 import CartSync from "@/components/CartSync";
 import MobileAccount from "@/components/MobileAccount";
 import MobileMenu from "@/components/MobileMenu";
+import SearchForm from "@/components/SearchForm";
 import UserMenu from "@/components/UserMenu";
 import { Heart } from "lucide-react";
+import { HAIRCARE_HREF } from "@/lib/catalog";
 
 const links = [
   { href: "/shop", label: "Shop" },
   { href: "/shop?category=skincare", label: "Skincare" },
   { href: "/shop?category=makeup", label: "Makeup" },
+  { href: HAIRCARE_HREF, label: "Haircare" },
   { href: "/shop?category=tools", label: "Tools" },
 ];
 
@@ -20,7 +23,7 @@ const linkClass =
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-sand bg-cream/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-8">
         <div className="flex items-center gap-3">
           <MobileMenu links={links}>
             <Suspense
@@ -50,7 +53,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <nav aria-label="Main" className="hidden gap-8 md:flex">
+        <nav aria-label="Main" className="hidden gap-6 lg:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={linkClass}>
               {l.label}
@@ -58,8 +61,10 @@ export default function Navbar() {
           ))}
         </nav>
 
+        <SearchForm id="nav-search" className="hidden w-52 xl:block" />
+
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Suspense
               fallback={
                 <span className="block h-10 w-24 animate-pulse rounded-full bg-sand" />
@@ -72,13 +77,17 @@ export default function Navbar() {
             href="/wishlist"
             aria-label="Wishlist"
             title="Wishlist"
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-cocoa/30 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95 md:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-cocoa/30 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95 lg:flex"
           >
             <Heart size={18} aria-hidden="true" />
           </Link>
 
           <CartLink />
         </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 pb-3 sm:px-8 xl:hidden">
+        <SearchForm id="nav-search-mobile" />
       </div>
 
       <Suspense fallback={null}>

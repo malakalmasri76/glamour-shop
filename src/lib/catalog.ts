@@ -43,3 +43,9 @@ export function groupTypes(category: CategoryKey, present: string[]) {
 
   return groups;
 }
+// "Hair care" is a group inside Skincare, so its shop link is a category + type filter.
+const HAIR_TYPES = CATALOG.SKINCARE.groups.find((g) => g.label === "Hair care")?.types ?? [];
+export const HAIRCARE_HREF = `/shop?${new URLSearchParams([
+  ["category", "skincare"],
+  ...HAIR_TYPES.map((t) => ["type", t] as [string, string]),
+]).toString()}`;

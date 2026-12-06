@@ -95,3 +95,9 @@ model WishlistItem {
   @@unique([userId, productId])
   @@index([userId])
 }
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

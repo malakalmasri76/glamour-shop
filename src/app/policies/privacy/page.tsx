@@ -14,6 +14,10 @@ export default function PrivacyPage() {
           body: ["When you create an account we store your name and email. When you place an order we store your delivery name, phone number, city and address, and the items you ordered."],
         },
         {
+          heading: "Newsletter",
+          body: ["If you subscribe to our newsletter we store your email address until you ask us to remove it. You can unsubscribe at any time by emailing us."],
+        },
+        {
           heading: "Your password",
           body: ["Your password is stored in hashed form, so we can't read it."],
         },

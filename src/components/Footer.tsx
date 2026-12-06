@@ -1,12 +1,21 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { HAIRCARE_HREF } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
 
 const shop = [
   { href: "/shop", label: "All products" },
   { href: "/shop?category=skincare", label: "Skincare" },
   { href: "/shop?category=makeup", label: "Makeup" },
+  { href: HAIRCARE_HREF, label: "Haircare" },
   { href: "/shop?category=tools", label: "Tools & brushes" },
+];
+
+const account = [
+  { href: "/login", label: "Log in" },
+  { href: "/register", label: "Create an account" },
+  { href: "/wishlist", label: "Wishlist" },
+  { href: "/cart", label: "Cart" },
 ];
 
 const care = [
@@ -22,7 +31,7 @@ const heading = "mb-4 text-sm font-semibold uppercase tracking-widest text-cream
 export default function Footer() {
   return (
     <footer className="mt-24 bg-cocoa-deep text-cream/80">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.4fr]">
         <div>
           <Link href="/" className="flex items-center gap-2 font-display text-3xl font-semibold text-cream">
             <svg width="30" height="30" viewBox="0 0 56 56" aria-hidden="true">
@@ -43,6 +52,17 @@ export default function Footer() {
           <h2 className={heading}>Shop</h2>
           <ul className="space-y-3 text-sm">
             {shop.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={link}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Account">
+          <h2 className={heading}>Account</h2>
+          <ul className="space-y-3 text-sm">
+            {account.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={link}>{l.label}</Link>
               </li>
