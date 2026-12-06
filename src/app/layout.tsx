@@ -11,9 +11,36 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://glamour-shop-ten.vercel.app"),
+
   title: { default: "Glamour | Skincare & Makeup", template: "%s | Glamour" },
   description:
     "Gentle skincare and easy-wear makeup, chosen for real routines.",
+
+  openGraph: {
+    title: "Glamour | Makeup & Skincare",
+    description:
+      "Discover makeup, skincare products, and beauty essentials at Glamour.",
+    url: "https://glamour-shop-ten.vercel.app",
+    siteName: "Glamour",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Glamour - Makeup and Skincare Store",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Glamour | Makeup & Skincare",
+    description: "Your beauty and skincare destination.",
+    images: ["/opengraph-image.png"],
+  },
 };
 
 export default function RootLayout({
