@@ -110,16 +110,7 @@ async function ProductDetails({ params }: { params: Params }) {
           <h2 className="mb-8 font-display text-3xl">You may also like</h2>
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
             {related.map((p) => (
-              <ProductCard
-                key={p.id}
-                id={p.id}
-                saved={saved.has(p.id)}
-                slug={p.slug}
-                name={p.name}
-                type={p.type}
-                price={p.price}
-                images={p.images}
-              />
+              <ProductCard key={p.id} product={p} saved={saved.has(p.id)} />
             ))}
           </div>
         </section>

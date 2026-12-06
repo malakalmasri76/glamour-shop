@@ -54,7 +54,7 @@ async function Bestsellers() {
   return (
     <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
       {products.map((p) => (
-        <ProductCard key={p.id} id={p.id} saved={saved.has(p.id)} slug={p.slug} name={p.name} type={p.type} price={p.price} images={p.images} />
+        <ProductCard key={p.id} product={p} saved={saved.has(p.id)} />
       ))}
     </div>
   );

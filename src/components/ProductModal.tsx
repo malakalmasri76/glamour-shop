@@ -1,0 +1,121 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import AddToCart from "@/components/AddToCart";
+import { formatPrice } from "@/lib/format";
+import { getShades, type CardProduct } from "@/lib/product-types";
+
+export default function ProductModal({ product, onClose }: { product: CardProduct; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState(0);
+  const shades = getShades(product);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={`pm-title-${product.id}`}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) ref.current?.close();
+      }}
+      className="m-auto max-h-[90dvh] w-[min(94vw,56rem)] overflow-y-auto rounded-3xl border-0 bg-cream p-0 text-cocoa shadow-2xl backdrop:bg-cocoa-deep/50 backdrop:backdrop-blur-sm motion-safe:animate-rise"
+    >
+      <div className="relative grid md:grid-cols-2">
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => ref.current?.close()}
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-sm backdrop-blur transition duration-200 hover:bg-sand active:scale-95"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+
+        <div className="relative aspect-[4/3] bg-blush/40 md:aspect-auto md:min-h-[34rem]">
+          {product.images[active] ? (
+            <img
+              src={product.images[active]}
+              alt={product.name}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center p-4">
+              <div className="text-center text-cocoa/50">
+                <p>No image available</p>
+              </div>
+            </div>
+          )}
+
+          {product.images.length > 1 && (
+            <div className="absolute inset-x-4 bottom-4 flex gap-2">
+              {product.images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  aria-label={`Show image ${i + 1}`}
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                  className={`h-14 w-12 overflow-hidden rounded-lg border-2 transition ${
+                    i === active ? "border-cocoa" : "border-cream/70"
+                  }`}
+                >
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="p-6 sm:p-8 md:p-10">
+          <div className="text-xs uppercase tracking-widest">{product.type}</div>
+          <h2 id={`pm-title-${product.id}`} className="mt-2 pr-10 font-display text-4xl">
+            {product.name}
+          </h2>
+          <div className="mt-3 text-2xl font-semibold">{formatPrice(product.price)}</div>
+          <p className="mt-4">{product.description}</p>
+
+          <div className="mt-6">
+            <AddToCart
+              product={{
+                id: product.id,
+                slug: product.slug,
+                name: product.name,
+                price: product.price,
+                image: product.images[0],
+              }}
+              shades={shades}
+              stock={product.stock}
+            />
+          </div>
+
+          <dl className="mt-8 divide-y divide-sand border-y border-sand text-sm">
+            {product.skinTypes.length > 0 && (
+              <div className="flex justify-between py-3">
+                <dt className="font-semibold">Best for</dt>
+                <dd className="capitalize">{product.skinTypes.join(", ")}</dd>
+              </div>
+            )}
+            <div className="flex justify-between py-3">
+              <dt className="font-semibold">Availability</dt>
+              <dd>{product.stock > 0 ? "In stock" : "Out of stock"}</dd>
+            </div>
+          </dl>
+
+          <Link
+            href={`/shop/${product.slug}`}
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4"
+          >
+            View full details <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </dialog>
+  );
+}

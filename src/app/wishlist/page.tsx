@@ -39,19 +39,12 @@ async function WishlistContent() {
 
   return (
     <>
-      <p className="mb-8 text-sm">{items.length} saved {items.length === 1 ? "item" : "items"}</p>
+      <p className="mb-8 text-sm">
+        {items.length} saved {items.length === 1 ? "item" : "items"}
+      </p>
       <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
         {items.map(({ product: p }) => (
-          <ProductCard
-            key={p.id}
-            id={p.id}
-            saved
-            slug={p.slug}
-            name={p.name}
-            type={p.type}
-            price={p.price}
-            images={p.images}
-          />
+          <ProductCard key={p.id} product={p} saved />
         ))}
       </div>
     </>
@@ -61,8 +54,12 @@ async function WishlistContent() {
 export default function WishlistPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
-      <h1 className="mb-8 font-display text-5xl motion-safe:animate-rise">Your wishlist</h1>
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-sand" />}>
+      <h1 className="mb-8 font-display text-5xl motion-safe:animate-rise">
+        Your wishlist
+      </h1>
+      <Suspense
+        fallback={<div className="h-64 animate-pulse rounded-3xl bg-sand" />}
+      >
         <WishlistContent />
       </Suspense>
     </div>

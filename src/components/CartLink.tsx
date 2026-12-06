@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart-store";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -16,7 +16,7 @@ export default function CartLink() {
       aria-label={`Cart, ${value} ${value === 1 ? "item" : "items"}`}
       className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-cocoa/30 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95"
     >
-      <ShoppingBag size={18} aria-hidden="true" className="transition duration-300 group-hover:-rotate-6" />
+      <ShoppingCart size={18} aria-hidden="true" className="transition duration-300 group-hover:-rotate-6" />
       {value > 0 && (
         <span
           key={value}

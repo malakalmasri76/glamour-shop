@@ -5,7 +5,7 @@ import prisma from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
 import { CATALOG, groupTypes, type CategoryKey } from "@/lib/catalog";
 import { getWishlistIds } from "@/lib/wishlist";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import FilterSheet from "@/components/FilterSheet";
 
 export const metadata: Metadata = { title: "Shop" };
@@ -238,11 +238,15 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
               </select>
             </div>
 
-            <div className="sticky bottom-0 -mx-5 flex items-center gap-4 border-t border-sand bg-cream px-5 py-4 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+            <div className="sticky bottom-0 -mx-5 flex items-center gap-3 border-t border-sand bg-cream px-5 py-4 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
               <button className="min-h-11 rounded-full bg-cocoa px-6 text-cream transition duration-200 hover:bg-cocoa-deep active:scale-95">
                 Apply
               </button>
-              <Link href="/shop" className="underline">
+              <Link
+                href="/shop"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-cocoa/30 px-5 text-sm font-medium transition duration-200 hover:border-cocoa hover:bg-sand active:scale-95"
+              >
+                <X size={16} aria-hidden="true" />
                 Clear
               </Link>
             </div>
@@ -255,23 +259,21 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
               <p className="font-display text-2xl">
                 No products match your filters
               </p>
-              <Link href="/shop" className="mt-3 inline-block underline">
+              <p className="mt-2 text-sm">
+                Try removing a filter or searching for something else.
+              </p>
+              <Link
+                href="/shop"
+                className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-cocoa px-8 text-cream transition duration-200 hover:bg-cocoa-deep active:scale-95"
+              >
+                <X size={16} aria-hidden="true" />
                 Clear filters
               </Link>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-8 lg:grid-cols-3">
               {products.map((p) => (
-                <ProductCard
-                  key={p.id}
-                  id={p.id}
-                  saved={saved.has(p.id)}
-                  slug={p.slug}
-                  name={p.name}
-                  type={p.type}
-                  price={p.price}
-                  images={p.images}
-                />
+                <ProductCard key={p.id} product={p} saved={saved.has(p.id)} />
               ))}
             </div>
           )}
