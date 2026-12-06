@@ -51,6 +51,14 @@ export default function ProductCard({
         className="group block"
       >
         <div className="relative mb-4 aspect-4/5 overflow-hidden rounded-2xl bg-blush/40">
+          {!images[0] && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-blush/60 via-sand to-cream font-display text-xl text-cocoa/60"
+            >
+              {type}
+            </div>
+          )}
           {images[0] && (
             <img
               src={images[0]}

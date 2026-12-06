@@ -26,19 +26,19 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
       onClick={(e) => {
         if (e.target === e.currentTarget) ref.current?.close();
       }}
-      className="m-auto max-h-[90dvh] w-[min(94vw,56rem)] overflow-y-auto rounded-3xl border-0 bg-cream p-0 text-cocoa shadow-2xl backdrop:bg-cocoa-deep/50 backdrop:backdrop-blur-sm motion-safe:animate-rise"
+      className="m-auto max-h-[92dvh] w-[min(94vw,56rem)] overflow-y-auto rounded-3xl border-0 bg-cream p-0 text-cocoa shadow-2xl backdrop:bg-cocoa-deep/50 backdrop:backdrop-blur-sm motion-safe:animate-rise"
     >
       <div className="relative grid md:grid-cols-2">
         <button
           type="button"
           aria-label="Close"
           onClick={() => ref.current?.close()}
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-sm backdrop-blur transition duration-200 hover:bg-sand active:scale-95"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-sm backdrop-blur transition duration-200 hover:bg-sand active:scale-95 md:right-4 md:top-4"
         >
           <X size={18} aria-hidden="true" />
         </button>
 
-        <div className="relative aspect-4/3 bg-blush/40 md:aspect-auto md:min-h-136">
+        <div className="relative h-[26dvh] min-h-36 bg-blush/40 md:h-auto md:min-h-136">
           {product.images[active] ? (
             <img
               src={product.images[active]}
@@ -46,15 +46,16 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center p-4">
-              <div className="text-center text-cocoa/50">
-                <p>No image available</p>
-              </div>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-blush/60 via-sand to-cream font-display text-2xl text-cocoa/60"
+            >
+              {product.type}
             </div>
           )}
 
           {product.images.length > 1 && (
-            <div className="absolute inset-x-4 bottom-4 flex gap-2">
+            <div className="absolute inset-x-3 bottom-3 flex gap-2 md:inset-x-4 md:bottom-4">
               {product.images.map((src, i) => (
                 <button
                   key={src}
@@ -62,7 +63,7 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
                   aria-label={`Show image ${i + 1}`}
                   aria-pressed={i === active}
                   onClick={() => setActive(i)}
-                  className={`h-14 w-12 overflow-hidden rounded-lg border-2 transition ${
+                  className={`h-10 w-9 overflow-hidden rounded-lg border-2 transition md:h-14 md:w-12 ${
                     i === active ? "border-cocoa" : "border-cream/70"
                   }`}
                 >
@@ -73,15 +74,20 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
           )}
         </div>
 
-        <div className="p-6 sm:p-8 md:p-10">
+        <div className="p-4 sm:p-6 md:p-10">
           <div className="text-xs uppercase tracking-widest">{product.type}</div>
-          <h2 id={`pm-title-${product.id}`} className="mt-2 pr-10 font-display text-4xl">
+          <h2
+            id={`pm-title-${product.id}`}
+            className="mt-1 line-clamp-2 font-display text-2xl md:mt-2 md:line-clamp-none md:text-4xl"
+          >
             {product.name}
           </h2>
-          <div className="mt-3 text-2xl font-semibold">{formatPrice(product.price)}</div>
-          <p className="mt-4">{product.description}</p>
+          <div className="mt-1 text-xl font-semibold md:mt-3 md:text-2xl">{formatPrice(product.price)}</div>
+          <p className="mt-2 line-clamp-2 text-sm md:mt-4 md:line-clamp-none md:text-base">
+            {product.description}
+          </p>
 
-          <div className="mt-6">
+          <div className="mt-3 md:mt-6">
             <AddToCart
               product={{
                 id: product.id,
@@ -95,7 +101,7 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
             />
           </div>
 
-          <dl className="mt-8 divide-y divide-sand border-y border-sand text-sm">
+          <dl className="mt-8 hidden divide-y divide-sand border-y border-sand text-sm md:block">
             {product.skinTypes.length > 0 && (
               <div className="flex justify-between py-3">
                 <dt className="font-semibold">Best for</dt>
@@ -110,7 +116,7 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
 
           <Link
             href={`/shop/${product.slug}`}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cocoa transition hover:text-cocoa/70"
+            className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-cocoa transition hover:text-cocoa/70 md:mt-6"
           >
             View full details <span aria-hidden="true">→</span>
           </Link>

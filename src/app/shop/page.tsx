@@ -7,6 +7,9 @@ import { CATALOG, groupTypes, type CategoryKey } from "@/lib/catalog";
 import { getWishlistIds } from "@/lib/wishlist";
 import { Search, X } from "lucide-react";
 import FilterSheet from "@/components/FilterSheet";
+import Pagination from "@/components/Pagination";
+
+const PAGE_SIZE = 12;
 
 export const metadata: Metadata = { title: "Shop" };
 
@@ -25,13 +28,17 @@ const toCents = (v: string | undefined) =>
 function orderFor(sort: string | undefined) {
   switch (sort) {
     case "price-asc":
-      return [{ price: "asc" as const }];
+      return [{ price: "asc" as const }, { id: "asc" as const }];
     case "price-desc":
-      return [{ price: "desc" as const }];
+      return [{ price: "desc" as const }, { id: "desc" as const }];
     case "newest":
-      return [{ createdAt: "desc" as const }];
+      return [{ createdAt: "desc" as const }, { id: "asc" as const }];
     default:
-      return [{ featured: "desc" as const }, { createdAt: "desc" as const }];
+      return [
+        { featured: "desc" as const },
+        { createdAt: "desc" as const },
+        { id: "asc" as const },
+      ];
   }
 }
 
@@ -69,23 +76,44 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
   // نتجاهل أنواع من قسم ثاني لو ضلت بالرابط
   const types = list(sp.type).filter((t) => counts.has(t));
 
+  const where = {
+    ...(category ? { category } : {}),
+    ...(types.length > 0 ? { type: { in: types } } : {}),
+    ...(skin.length > 0 ? { skinTypes: { hasSome: skin } } : {}),
+    ...(q ? { name: { contains: q, mode: "insensitive" as const } } : {}),
+    ...(min !== undefined || max !== undefined
+      ? {
+          price: {
+            ...(min !== undefined ? { gte: min } : {}),
+            ...(max !== undefined ? { lte: max } : {}),
+          },
+        }
+      : {}),
+  };
+
+  const total = await prisma.product.count({ where });
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(Math.max(1, Number(first(sp.page)) || 1), totalPages);
+
   const products = await prisma.product.findMany({
-    where: {
-      ...(category ? { category } : {}),
-      ...(types.length > 0 ? { type: { in: types } } : {}),
-      ...(skin.length > 0 ? { skinTypes: { hasSome: skin } } : {}),
-      ...(q ? { name: { contains: q, mode: "insensitive" as const } } : {}),
-      ...(min !== undefined || max !== undefined
-        ? {
-            price: {
-              ...(min !== undefined ? { gte: min } : {}),
-              ...(max !== undefined ? { lte: max } : {}),
-            },
-          }
-        : {}),
-    },
+    where,
     orderBy: orderFor(sort),
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
   });
+
+  // رابط صفحة معينة مع الحفاظ على كل الفلاتر
+  const href = (p: number) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) {
+      if (k === "page" || v === undefined) continue;
+      for (const val of Array.isArray(v) ? v : [v])
+        if (val) params.append(k, val);
+    }
+    if (p > 1) params.set("page", String(p));
+    const s = params.toString();
+    return `/shop${s ? `?${s}` : ""}`;
+  };
   const saved = await getWishlistIds();
 
   const title = category ? CATALOG[category].label : "All products";
@@ -105,7 +133,15 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
       <h1 className="font-display text-5xl motion-safe:animate-rise">
         {title}
       </h1>
-      <p className="mt-1 text-sm">{products.length} products</p>
+      <p className="mt-1 text-sm">
+          {total} {total === 1 ? "product" : "products"}
+          {totalPages > 1 && (
+            <>
+              {" "}
+              · Page {page} of {totalPages}
+            </>
+          )}
+        </p>
 
       <div className="mt-10 flex flex-col gap-8 md:flex-row">
         <form method="get" className="w-full shrink-0 text-sm md:w-60">
@@ -277,6 +313,7 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
               ))}
             </div>
           )}
+          <Pagination page={page} totalPages={totalPages} href={href} />
         </div>
       </div>
     </div>
