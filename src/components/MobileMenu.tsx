@@ -17,7 +17,7 @@ export default function MobileMenu({ links, children }: { links: NavLink[]; chil
         aria-label="Open menu"
         aria-haspopup="dialog"
         onClick={() => ref.current?.showModal()}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-cocoa/30 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95 md:hidden"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-cocoa/30 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95 lg:hidden"
       >
         <Menu size={18} aria-hidden="true" />
       </button>
@@ -31,7 +31,7 @@ export default function MobileMenu({ links, children }: { links: NavLink[]; chil
           if (t === e.currentTarget || t.closest("a")) close();
         }}
         onSubmit={close}
-        className="m-0 h-dvh max-h-none w-80 max-w-[85vw] border-0 bg-cream p-0 text-cocoa backdrop:bg-cocoa-deep/40 backdrop:backdrop-blur-sm motion-safe:animate-drawer md:hidden"
+        className="m-0 h-dvh max-h-none w-80 max-w-[85vw] border-0 bg-cream p-0 text-cocoa backdrop:bg-cocoa-deep/40 backdrop:backdrop-blur-sm motion-safe:animate-drawer lg:hidden"
       >
         <div className="flex h-full flex-col gap-6 p-6">
           <div className="flex items-center justify-between">
