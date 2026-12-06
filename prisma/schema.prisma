@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum Category {
+  SKINCARE
+  MAKEUP
+  TOOLS
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String?
+  role      Role     @default(USER)
+  orders    Order[]
+  createdAt DateTime @default(now())
+  wishlist WishlistItem[]
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  description String
+  price       Int         // بالسنت: 3400 = $34.00
+  images      String[]
+  category    Category
+  type        String      // Serum, Cleanser, Lipstick...
+  skinTypes   String[]    // oily, dry, combination, sensitive
+  shades      Json?       // [{ name, hex }] لمنتجات الميكب
+  stock       Int         @default(50)
+  featured    Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  items       OrderItem[]
+wishlist WishlistItem[]
+  @@index([category])
+  
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  user      User        @relation(fields: [userId], references: [id])
+  userId    String
+  status    OrderStatus @default(PENDING)
+  total     Int
+  phone     String
+  address   String
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  price     Int     // سعر المنتج وقت الشراء
+  shade     String?
+}
+model WishlistItem {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@index([userId])
+}

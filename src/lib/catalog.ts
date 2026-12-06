@@ -1,0 +1,45 @@
+export type CategoryKey = "SKINCARE" | "MAKEUP" | "TOOLS";
+
+type Group = { label: string; types: string[] };
+
+export const CATALOG: Record<CategoryKey, { label: string; groups: Group[] }> = {
+  SKINCARE: {
+    label: "Skincare",
+    groups: [
+      { label: "Face care", types: ["Cleanser", "Toner", "Serum", "Moisturizer", "Sunscreen", "Mask", "Cream", "Skincare"] },
+      { label: "Hair care", types: ["Shampoo", "Conditioner", "Hair Oil", "Hair Mask"] },
+      { label: "Body care", types: ["Body Lotion", "Body Wash", "Body Scrub", "Hand Cream", "Lotion", "Scrub", "Oil"] },
+    ],
+  },
+  MAKEUP: {
+    label: "Makeup",
+    groups: [
+      { label: "Face", types: ["Foundation", "Concealer", "Blush"] },
+      { label: "Lips", types: ["Lipstick"] },
+      { label: "Eyes", types: ["Mascara", "Eyeliner", "Eyeshadow", "Brow"] },
+    ],
+  },
+  TOOLS: {
+    label: "Tools",
+    groups: [{ label: "Tools", types: ["Sponge", "Brushes"] }],
+  },
+};
+
+// يرتب الأنواع الموجودة فعلاً بالـ DB ضمن مجموعاتها، واللي مش معروف بيروح لـ "Other"
+export function groupTypes(category: CategoryKey, present: string[]) {
+  const set = new Set(present);
+  const used = new Set<string>();
+
+  const groups = CATALOG[category].groups
+    .map((g) => {
+      const types = g.types.filter((t) => set.has(t));
+      types.forEach((t) => used.add(t));
+      return { label: g.label, types };
+    })
+    .filter((g) => g.types.length > 0);
+
+  const other = present.filter((t) => !used.has(t));
+  if (other.length > 0) groups.push({ label: "Other", types: other });
+
+  return groups;
+}
