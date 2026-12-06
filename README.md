@@ -8,11 +8,11 @@ A skincare and makeup online store, built as a full-stack portfolio project with
 
 ## Screenshots
 
-[Home](docs/screenshots/home.png)
-[Shop with filters](docs/screenshots/shop.png)
-[wishlist page](docs/screenshots/wishlist.png)
-[Admin dashboard](docs/screenshots/admin.png)
-[Mobile](docs/screenshots/mobile.png)
+[Home](docs/home.png)
+[Shop with filters](docs/shop.png)
+[wishlist page](docs/wishlist.png)
+[Admin dashboard](docs/admin.png)
+[Mobile](docs/mobile.png)
 
 
 ## What it does
