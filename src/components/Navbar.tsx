@@ -83,7 +83,13 @@ export default function Navbar() {
             <Heart size={18} aria-hidden="true" />
           </Link>
 
-          <MobileSearch />
+          <Suspense
+            fallback={
+              <span className="block h-10 w-10 animate-pulse rounded-full bg-sand xl:hidden" />
+            }
+          >
+            <MobileSearch />
+          </Suspense>
           <CartLink />
         </div>
       </div>
