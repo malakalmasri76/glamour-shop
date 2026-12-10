@@ -1,4 +1,4 @@
-export type CategoryKey = "SKINCARE" | "MAKEUP" | "TOOLS";
+export type CategoryKey = "SKINCARE" | "MAKEUP" | "TOOLS" | "HAIRCARE";
 
 type Group = { label: string; types: string[] };
 
@@ -22,6 +22,10 @@ export const CATALOG: Record<CategoryKey, { label: string; groups: Group[] }> = 
   TOOLS: {
     label: "Tools",
     groups: [{ label: "Tools", types: ["Sponge", "Brushes"] }],
+  },
+    HAIRCARE: {
+    label: "Haircare",
+    groups: [{ label: "Hair care", types: ["Shampoo", "Conditioner", "Hair Oil", "Hair Mask"] }],
   },
 };
 

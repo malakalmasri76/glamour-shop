@@ -27,7 +27,7 @@ async function main() {
     type,
     price,
     description,
-    category: "SKINCARE" as const,
+    category: "HAIRCARE" as const,
     images: [] as string[],
     skinTypes: [] as string[],
     stock: 40,

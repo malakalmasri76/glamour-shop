@@ -5,10 +5,17 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import AddToCart from "@/components/AddToCart";
-import { formatPrice } from "@/lib/format";
+import PriceTag from "@/components/PriceTag";
+import ProductBadges from "@/components/ProductBadges";
 import { getShades, type CardProduct } from "@/lib/product-types";
 
-export default function ProductModal({ product, onClose }: { product: CardProduct; onClose: () => void }) {
+export default function ProductModal({
+  product,
+  onClose,
+}: {
+  product: CardProduct;
+  onClose: () => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(0);
   const shades = getShades(product);
@@ -38,7 +45,7 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
           <X size={18} aria-hidden="true" />
         </button>
 
-        <div className="relative h-[26dvh] min-h-36 bg-blush/40 md:h-auto md:min-h-136">
+        <div className="relative h-[26dvh] min-h-36 bg-sand md:h-auto md:min-h-136">
           {product.images[active] ? (
             <img
               src={product.images[active]}
@@ -53,6 +60,8 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
               {product.type}
             </div>
           )}
+
+          <ProductBadges product={product} className="absolute left-3 top-3" />
 
           {product.images.length > 1 && (
             <div className="absolute inset-x-3 bottom-3 flex gap-2 md:inset-x-4 md:bottom-4">
@@ -75,14 +84,18 @@ export default function ProductModal({ product, onClose }: { product: CardProduc
         </div>
 
         <div className="p-4 sm:p-6 md:p-10">
-          <div className="text-xs uppercase tracking-widest">{product.type}</div>
+          <div className="text-xs font-semibold uppercase tracking-widest">
+            {product.brand ?? product.type}
+          </div>
           <h2
             id={`pm-title-${product.id}`}
             className="mt-1 line-clamp-2 font-display text-2xl md:mt-2 md:line-clamp-none md:text-4xl"
           >
             {product.name}
           </h2>
-          <div className="mt-1 text-xl font-semibold md:mt-3 md:text-2xl">{formatPrice(product.price)}</div>
+          <div className="mt-1 text-xl md:mt-3 md:text-2xl">
+            <PriceTag price={product.price} compareAtPrice={product.compareAtPrice} />
+          </div>
           <p className="mt-2 line-clamp-2 text-sm md:mt-4 md:line-clamp-none md:text-base">
             {product.description}
           </p>

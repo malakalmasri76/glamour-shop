@@ -15,13 +15,18 @@ export type ProductInitial = {
   name: string;
   type: string;
   description: string;
-  category: "SKINCARE" | "MAKEUP" | "TOOLS";
+  category: "SKINCARE" | "MAKEUP" | "TOOLS" | "HAIRCARE";
   price: number; // in cents
   stock: number;
   featured: boolean;
   skinTypes: string[];
   images: string[];
   shades: { name: string; hex: string }[];
+  brand: string;
+  compareAtPrice: number | null;
+  ingredients: string;
+  howToUse: string;
+  isNew: boolean;
 };
 
 const SKIN_TYPES = ["oily", "dry", "combination", "sensitive"];
@@ -94,6 +99,7 @@ export default function ProductForm({ product }: { product?: ProductInitial }) {
             <option value="SKINCARE">Skincare</option>
             <option value="MAKEUP">Makeup</option>
             <option value="TOOLS">Tools</option>
+            <option value="HAIRCARE">Hairs</option>
           </select>
         </div>
         <div className="flex-1">
@@ -128,7 +134,39 @@ export default function ProductForm({ product }: { product?: ProductInitial }) {
           />
         </div>
       </div>
-
+      <div className="flex flex-col gap-5 sm:flex-row">
+        <div className="flex-1">
+          <label htmlFor="brand" className={label}>
+            Brand
+          </label>
+          <input
+            id="brand"
+            name="brand"
+            placeholder="Glamour"
+            defaultValue={product?.brand}
+            className={input}
+          />
+        </div>
+        <div className="flex-1">
+          <label htmlFor="oldPrice" className={label}>
+            Old price (USD, optional)
+          </label>
+          <input
+            id="oldPrice"
+            name="oldPrice"
+            type="number"
+            step="0.01"
+            min="0.5"
+            placeholder="Only for discounted products"
+            defaultValue={
+              product?.compareAtPrice
+                ? (product.compareAtPrice / 100).toFixed(2)
+                : undefined
+            }
+            className={input}
+          />
+        </div>
+      </div>
       <div>
         <label htmlFor="description" className={label}>
           Description
@@ -139,6 +177,31 @@ export default function ProductForm({ product }: { product?: ProductInitial }) {
           rows={4}
           required
           defaultValue={product?.description}
+          className={input}
+        />
+      </div>
+      <div>
+        <label htmlFor="ingredients" className={label}>
+          Ingredients (optional)
+        </label>
+        <textarea
+          id="ingredients"
+          name="ingredients"
+          rows={3}
+          defaultValue={product?.ingredients}
+          className={input}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="howToUse" className={label}>
+          How to use (optional, one step per line)
+        </label>
+        <textarea
+          id="howToUse"
+          name="howToUse"
+          rows={4}
+          defaultValue={product?.howToUse}
           className={input}
         />
       </div>
@@ -165,7 +228,7 @@ export default function ProductForm({ product }: { product?: ProductInitial }) {
 
       <div>
         <label htmlFor="images" className={label}>
-         Images (one per line: https URL or path like /products/name.jpg)
+          Images (one per line: https URL or path like /products/name.jpg)
         </label>
         <textarea
           id="images"
@@ -199,6 +262,10 @@ export default function ProductForm({ product }: { product?: ProductInitial }) {
           defaultChecked={product?.featured}
         />
         Featured product
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="isNew" defaultChecked={product?.isNew} />
+        New arrival (shows a `New` badge)
       </label>
 
       {error && (

@@ -5,8 +5,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart-store";
-import { formatPrice } from "@/lib/format";
 import { getShades, type CardProduct } from "@/lib/product-types";
+import PriceTag from "@/components/PriceTag";
+import ProductBadges from "@/components/ProductBadges";
 import ProductModal from "@/components/ProductModal";
 import WishlistButton from "@/components/WishlistButton";
 
@@ -21,7 +22,7 @@ export default function ProductCard({
   const [open, setOpen] = useState(false);
   const [added, setAdded] = useState(false);
 
-  const { id, slug, name, type, price, images, stock } = product;
+  const { id, slug, name, type, brand, price, compareAtPrice, images, stock } = product;
   const hasShades = getShades(product).length > 0;
   const soldOut = stock <= 0;
 
@@ -44,13 +45,8 @@ export default function ProductCard({
 
   return (
     <div className="reveal relative">
-      <Link
-        href={`/shop/${slug}`}
-        prefetch={false}
-        onClick={openModal}
-        className="group block"
-      >
-        <div className="relative mb-4 aspect-4/5 overflow-hidden rounded-2xl bg-blush/40">
+      <Link href={`/shop/${slug}`} prefetch={false} onClick={openModal} className="group block">
+        <div className="relative mb-3 aspect-4/5 overflow-hidden rounded-2xl bg-sand">
           {!images[0] && (
             <div
               aria-hidden="true"
@@ -82,30 +78,30 @@ export default function ProductCard({
         </div>
       </Link>
 
+      <ProductBadges product={product} className="absolute left-3 top-3" />
+      <WishlistButton
+        key={`${id}-${saved}`}
+        productId={id}
+        initialSaved={saved}
+        className="absolute right-3 top-3"
+      />
+
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs uppercase tracking-widest">{type}</span>
+        <span className="truncate text-xs font-semibold uppercase tracking-widest">
+          {brand ?? type}
+        </span>
         <button
           type="button"
           onClick={handleAdd}
           disabled={soldOut}
           aria-label={
-            soldOut
-              ? `${name} is sold out`
-              : hasShades
-                ? `Choose a shade for ${name}`
-                : `Add ${name} to cart`
+            soldOut ? `${name} is sold out` : hasShades ? `Choose a shade for ${name}` : `Add ${name} to cart`
           }
-          title={
-            soldOut ? "Sold out" : hasShades ? "Choose a shade" : "Add to cart"
-          }
-          className="inline-flex h-9 w-14 items-center justify-center rounded-full border border-cocoa/40 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-cocoa/40 disabled:hover:bg-transparent disabled:hover:text-inherit"
+          title={soldOut ? "Sold out" : hasShades ? "Choose a shade" : "Add to cart"}
+          className="inline-flex h-9 w-14 shrink-0 items-center justify-center rounded-full border border-cocoa/40 transition duration-200 hover:border-cocoa hover:bg-cocoa hover:text-cream active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-cocoa/40 disabled:hover:bg-transparent disabled:hover:text-inherit"
         >
           {added ? (
-            <Check
-              size={18}
-              aria-hidden="true"
-              className="motion-safe:animate-pop"
-            />
+            <Check size={18} aria-hidden="true" className="motion-safe:animate-pop" />
           ) : (
             <ShoppingCart size={18} aria-hidden="true" />
           )}
@@ -115,28 +111,19 @@ export default function ProductCard({
         </span>
       </div>
 
-      <div className="mt-1 flex items-baseline justify-between gap-3">
-        <Link
-          href={`/shop/${slug}`}
-          prefetch={false}
-          onClick={openModal}
-          className="text-sm hover:underline"
-        >
-          {name}
-        </Link>
-        <span className="font-semibold">{formatPrice(price)}</span>
+      <Link
+        href={`/shop/${slug}`}
+        prefetch={false}
+        onClick={openModal}
+        className="mt-1 block text-sm font-medium hover:underline"
+      >
+        {name}
+      </Link>
+      <div className="mt-2">
+        <PriceTag price={price} compareAtPrice={compareAtPrice} />
       </div>
 
-      <WishlistButton
-        key={`${id}-${saved}`}
-        productId={id}
-        initialSaved={saved}
-        className="absolute right-3 top-3"
-      />
-
-      {open && (
-        <ProductModal product={product} onClose={() => setOpen(false)} />
-      )}
+      {open && <ProductModal product={product} onClose={() => setOpen(false)} />}
     </div>
   );
 }

@@ -23,6 +23,7 @@ enum Category {
   SKINCARE
   MAKEUP
   TOOLS
+  HAIRCARE
 }
 
 model User {
@@ -51,8 +52,13 @@ model Product {
   featured    Boolean     @default(false)
   createdAt   DateTime    @default(now())
   items       OrderItem[]
-wishlist WishlistItem[]
+  wishlist WishlistItem[]
   @@index([category])
+  brand          String?
+  compareAtPrice Int?     // old price in cents, only when the product is on sale
+  ingredients    String?
+  howToUse       String?
+  isNew          Boolean  @default(false)
   
 }
 

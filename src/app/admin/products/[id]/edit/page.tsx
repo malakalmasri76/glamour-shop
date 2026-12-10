@@ -29,6 +29,11 @@ async function EditContent({ params }: { params: Params }) {
         skinTypes: product.skinTypes,
         images: product.images,
         shades: (product.shades as unknown as Shade[] | null) ?? [],
+        brand: product.brand ?? "",
+        compareAtPrice: product.compareAtPrice,
+        ingredients: product.ingredients ?? "",
+        howToUse: product.howToUse ?? "",
+        isNew: product.isNew,
       }}
     />
   );

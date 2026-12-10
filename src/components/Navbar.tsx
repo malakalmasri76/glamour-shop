@@ -4,17 +4,18 @@ import CartLink from "@/components/CartLink";
 import CartSync from "@/components/CartSync";
 import MobileAccount from "@/components/MobileAccount";
 import MobileMenu from "@/components/MobileMenu";
+import MobileSearch from "@/components/MobileSearch";
 import SearchForm from "@/components/SearchForm";
 import UserMenu from "@/components/UserMenu";
 import { Heart } from "lucide-react";
-import { HAIRCARE_HREF } from "@/lib/catalog";
+
 
 const links = [
   { href: "/shop", label: "Shop" },
   { href: "/shop?category=skincare", label: "Skincare" },
   { href: "/shop?category=makeup", label: "Makeup" },
-  { href: HAIRCARE_HREF, label: "Haircare" },
   { href: "/shop?category=tools", label: "Tools" },
+  { href: "/shop?category=haircare", label: "Haircare" },
 ];
 
 const linkClass =
@@ -82,12 +83,9 @@ export default function Navbar() {
             <Heart size={18} aria-hidden="true" />
           </Link>
 
+          <MobileSearch />
           <CartLink />
         </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 pb-3 sm:px-8 xl:hidden">
-        <SearchForm id="nav-search-mobile" />
       </div>
 
       <Suspense fallback={null}>
